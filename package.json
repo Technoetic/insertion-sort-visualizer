@@ -1,7 +1,7 @@
 {
-  "name": "insertion-sort-tutorial",
+  "name": "insertion-sort-visualizer",
   "version": "1.0.0",
-  "description": "삽입정렬 인터랙티브 튜토리얼",
+  "description": "삽입정렬 인터랙티브 시각화 튜토리얼",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,10 +10,10 @@
     "test": "vitest"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "^4.1.0",
+    "@vitest/coverage-v8": "^1.6.0",
     "axe-playwright": "^2.2.2",
     "playwright": "^1.58.2",
     "vite": "^5.0.0",
-    "vitest": "^1.0.0"
+    "vitest": "^1.6.0"
   }
 }
