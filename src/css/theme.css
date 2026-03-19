@@ -1,0 +1,51 @@
+/* 삽입정렬 튜토리얼 - 테마 변수 */
+:root {
+	/* 배경 계층 (Linear.app 다크 테마 기반) */
+	--bg-primary: #0d1117;
+	--bg-secondary: #161b22;
+	--bg-tertiary: #1c2128;
+	--bg-panel: #21262d;
+
+	/* 텍스트 */
+	--text-primary: #e6edf3;
+	--text-secondary: #8b949e;
+	--text-muted: #484f58;
+
+	/* 강조색 (인디고 - Stripe/Linear 기반) */
+	--accent: #5558e8;
+	--accent-hover: #818cf8;
+	--accent-light: rgba(85, 88, 232, 0.15);
+
+	/* 배열 막대 색상 (5가지 상태) */
+	--bar-default: #3b82f6;
+	--bar-key: #ef4444;
+	--bar-compare: #f59e0b;
+	--bar-moving: #a855f7;
+	--bar-sorted: #22c55e;
+
+	/* 경계선 */
+	--border: #30363d;
+	--border-hover: #484f58;
+
+	/* 컨트롤 */
+	--btn-bg: #21262d;
+	--btn-hover: #30363d;
+	--btn-active: #388bfd1a;
+
+	/* 레이아웃 */
+	--panel-pseudocode-width: 35%;
+	--panel-visualizer-width: 65%;
+	--control-bar-height: 60px;
+	--header-height: 56px;
+
+	/* 타이포그래피 */
+	--font-sans:
+		"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+
+	/* 애니메이션 */
+	--transition-fast: 0.15s ease;
+	--transition-base: 0.25s ease;
+	--transition-slow: 0.4s ease;
+	--animation-step: 500ms;
+}

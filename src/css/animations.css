@@ -1,0 +1,86 @@
+/* 삽입정렬 튜토리얼 - 애니메이션 */
+
+/* SVG 막대 색상 전환 */
+.bar-rect {
+	transition: fill var(--transition-base);
+}
+
+.bar-rect.state-default {
+	fill: var(--bar-default);
+}
+.bar-rect.state-key {
+	fill: var(--bar-key);
+}
+.bar-rect.state-compare {
+	fill: var(--bar-compare);
+}
+.bar-rect.state-moving {
+	fill: var(--bar-moving);
+}
+.bar-rect.state-sorted {
+	fill: var(--bar-sorted);
+}
+
+/* 막대 이동 애니메이션 */
+@keyframes slideRight {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(var(--slide-dx));
+	}
+}
+
+@keyframes slideLeft {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(calc(-1 * var(--slide-dx)));
+	}
+}
+
+/* 완료 바운스 */
+@keyframes bounceIn {
+	0% {
+		transform: scale(0.7);
+		opacity: 0;
+	}
+	60% {
+		transform: scale(1.05);
+		opacity: 1;
+	}
+	80% {
+		transform: scale(0.97);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+/* 정렬 완료 파급 효과 */
+@keyframes completePulse {
+	0% {
+		fill: var(--bar-sorted);
+	}
+	50% {
+		fill: #4ade80;
+	}
+	100% {
+		fill: var(--bar-sorted);
+	}
+}
+
+.bar-rect.complete-pulse {
+	animation: completePulse 0.5s ease forwards;
+}
+
+/* 프로그레스 바 */
+.progress-bar-fill {
+	transition: none;
+}
+
+/* 컨트롤 버튼 클릭 효과 */
+.control-btn:active:not(:disabled) {
+	transform: scale(0.94);
+}

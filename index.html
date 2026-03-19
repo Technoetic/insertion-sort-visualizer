@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>삽입정렬 (Insertion Sort) 튜토리얼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/css/main.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- 헤더 -->
+    <header class="app-header">
+      <h1 class="app-title">삽입 정렬 <span style="color:var(--text-secondary);font-weight:400;font-size:0.9em;">Insertion Sort</span></h1>
+      <span class="step-indicator" id="step-indicator">Step 0 / 0</span>
+    </header>
+
+    <!-- 메인 패널 -->
+    <main class="main-panels">
+
+      <!-- 슈도코드 패널 (좌) -->
+      <aside class="panel-pseudocode">
+        <div class="panel-pseudocode-header">
+          <h2>슈도코드</h2>
+          <button class="btn-toggle-pseudo" id="btn-toggle-pseudo" aria-expanded="true" aria-label="슈도코드 패널 토글">▲</button>
+        </div>
+        <ol class="pseudocode-list" id="pseudocode-list" tabindex="0"></ol>
+        <div class="description-box" id="description-box">
+          ▶ 재생 버튼을 눌러 시작하세요.<br>
+          <small style="color:var(--text-muted)">카드를 한 장씩 뽑아 정렬하는 방식입니다.</small>
+        </div>
+      </aside>
+
+      <!-- 시각화 패널 (우) -->
+      <section class="panel-visualizer">
+
+        <!-- 배열 설정 -->
+        <div class="array-controls">
+          <label for="size-slider">배열 크기</label>
+          <input type="range" id="size-slider" min="5" max="20" value="10" />
+          <span class="size-value" id="size-value">10</span>
+          <button class="btn-new-array" id="btn-new-array">🔀 새 배열</button>
+        </div>
+
+        <!-- SVG 시각화 -->
+        <div class="visualizer-canvas">
+          <svg id="sort-svg" viewBox="0 0 600 300" preserveAspectRatio="none"></svg>
+        </div>
+
+        <!-- 범례 -->
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--bar-default)"></div>
+            <span>미정렬</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--bar-key)"></div>
+            <span>현재 키</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--bar-compare)"></div>
+            <span>비교 중</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--bar-moving)"></div>
+            <span>이동 중</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--bar-sorted)"></div>
+            <span>정렬 완료</span>
+          </div>
+        </div>
+
+        <!-- 진행률 바 + 컨트롤 바 -->
+        <div class="status-control-wrapper">
+          <!-- 진행률 바 -->
+          <div class="progress-container">
+            <div class="progress-track">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <!-- 컨트롤 바 -->
+          <div class="control-bar">
+            <button class="control-btn" id="btn-to-start" title="처음으로">⏮</button>
+            <button class="control-btn" id="btn-prev" title="이전 단계">◀</button>
+            <button class="control-btn primary" id="btn-play" title="재생/일시정지">▶</button>
+            <button class="control-btn" id="btn-next" title="다음 단계">▶▶</button>
+            <button class="control-btn" id="btn-to-end" title="끝으로">⏭</button>
+            <div class="speed-control">
+              <label for="speed-slider">속도</label>
+              <input type="range" id="speed-slider" min="1" max="5" value="3" />
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- 완료 오버레이 -->
+    <div class="completion-overlay" id="completion-overlay">
+      <div class="completion-card">
+        <h2>🎉 정렬 완료!</h2>
+        <p>삽입정렬이 완료되었습니다.</p>
+        <button class="btn-restart" id="btn-restart">다시 시작</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="/src/js/monitor.js"></script>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

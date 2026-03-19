@@ -1,0 +1,19 @@
+{
+  "name": "insertion-sort-tutorial",
+  "version": "1.0.0",
+  "description": "삽입정렬 인터랙티브 튜토리얼",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.0",
+    "axe-playwright": "^2.2.2",
+    "playwright": "^1.58.2",
+    "vite": "^5.0.0",
+    "vitest": "^1.0.0"
+  }
+}

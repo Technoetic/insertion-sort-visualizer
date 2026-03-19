@@ -1,0 +1,476 @@
+/* 삽입정렬 튜토리얼 - 메인 레이아웃 */
+@import "./theme.css";
+@import "./animations.css";
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html,
+body {
+	height: 100%;
+	font-family: var(--font-sans);
+	background: var(--bg-primary);
+	color: var(--text-primary);
+	overflow: hidden;
+}
+
+/* ── 앱 레이아웃 ── */
+#app {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+}
+
+/* ── 헤더 ── */
+.app-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: var(--header-height);
+	padding: 0 24px;
+	background: var(--bg-secondary);
+	border-bottom: 1px solid var(--border);
+	flex-shrink: 0;
+}
+
+.app-title {
+	font-size: 1.1rem;
+	font-weight: 600;
+	color: var(--text-primary);
+}
+
+.step-indicator {
+	font-size: 0.85rem;
+	color: var(--text-secondary);
+	font-family: var(--font-mono);
+}
+
+/* ── 메인 패널 영역 ── */
+.main-panels {
+	display: flex;
+	flex: 1;
+	overflow: hidden;
+}
+
+/* ── 슈도코드 패널 (좌 35%) ── */
+.panel-pseudocode {
+	width: var(--panel-pseudocode-width);
+	min-width: 260px;
+	background: var(--bg-secondary);
+	border-right: 1px solid var(--border);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.panel-pseudocode-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 20px 12px;
+	border-bottom: 1px solid var(--border);
+	flex-shrink: 0;
+}
+
+.panel-pseudocode-header h2 {
+	font-size: 0.78rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--text-secondary);
+}
+
+.btn-toggle-pseudo {
+	display: none;
+	background: none;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	color: var(--text-secondary);
+	cursor: pointer;
+	font-size: 0.7rem;
+	padding: 2px 8px;
+	transition: all var(--transition-fast);
+}
+.btn-toggle-pseudo:hover {
+	background: var(--btn-hover);
+	color: var(--text-primary);
+}
+
+/* ── 슈도코드 라인 ── */
+.pseudocode-list {
+	padding: 12px 0;
+	flex: 0 1 auto;
+	overflow-y: auto;
+	list-style: none;
+	min-height: 0;
+}
+
+.pseudocode-line {
+	padding: 5px 20px;
+	font-family: var(--font-mono);
+	font-size: 0.82rem;
+	color: var(--text-secondary);
+	border-left: 3px solid transparent;
+	transition: all var(--transition-fast);
+	line-height: 1.6;
+	white-space: pre;
+}
+
+.pseudocode-line.active {
+	background: var(--accent-light);
+	border-left-color: var(--accent);
+	color: var(--text-primary);
+	font-weight: 500;
+}
+
+.pseudocode-line.indent-1 {
+	padding-left: 36px;
+}
+.pseudocode-line.indent-2 {
+	padding-left: 52px;
+}
+
+/* ── 설명 박스 ── */
+.description-box {
+	padding: 14px 20px;
+	background: var(--bg-tertiary);
+	border-top: 1px solid var(--border);
+	font-size: 0.85rem;
+	color: var(--text-primary);
+	line-height: 1.6;
+	min-height: 64px;
+	flex-shrink: 0;
+}
+
+/* ── 시각화 패널 (우 65%) ── */
+.panel-visualizer {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	background: var(--bg-primary);
+	overflow: hidden;
+}
+
+/* ── 배열 설정 바 ── */
+.array-controls {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 12px 24px;
+	background: var(--bg-secondary);
+	border-bottom: 1px solid var(--border);
+	flex-shrink: 0;
+}
+
+.array-controls label {
+	font-size: 0.82rem;
+	color: var(--text-secondary);
+}
+
+.array-controls input[type="range"] {
+	width: 120px;
+	accent-color: var(--accent);
+}
+
+.array-controls .size-value {
+	font-family: var(--font-mono);
+	font-size: 0.82rem;
+	color: var(--text-primary);
+	min-width: 24px;
+}
+
+.btn-new-array {
+	margin-left: auto;
+	padding: 6px 14px;
+	background: var(--btn-bg);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	color: var(--text-primary);
+	font-size: 0.82rem;
+	cursor: pointer;
+	transition: background var(--transition-fast);
+}
+
+.btn-new-array:hover {
+	background: var(--btn-hover);
+	border-color: var(--border-hover);
+}
+
+/* ── SVG 시각화 영역 ── */
+.visualizer-canvas {
+	flex: 1;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	padding: 16px 24px 8px;
+	overflow: hidden;
+	min-height: 0;
+}
+
+#sort-svg {
+	width: 100%;
+	height: 100%;
+}
+
+/* ── 범례 ── */
+.legend {
+	display: flex;
+	gap: 16px;
+	padding: 8px 24px;
+	border-top: 1px solid var(--border);
+	flex-shrink: 0;
+	flex-wrap: wrap;
+}
+
+.legend-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.75rem;
+	color: var(--text-secondary);
+}
+
+.legend-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+}
+
+/* 진행률 바 + 컨트롤 바 래퍼 */
+.status-control-wrapper {
+	flex-shrink: 0;
+	background: var(--bg-secondary);
+	border-top: 1px solid var(--border);
+}
+
+.progress-container {
+	padding: 8px 24px 4px;
+}
+.progress-track {
+	width: 100%;
+	height: 6px;
+	background: #4a5568;
+	border-radius: 3px;
+	overflow: hidden;
+}
+.progress-bar {
+	height: 100%;
+	width: 0%;
+	background: var(--accent);
+	border-radius: 2px;
+	transition: none;
+}
+
+/* ── 컨트롤 바 ── */
+.control-bar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: var(--control-bar-height);
+	padding: 0 24px;
+}
+
+.control-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 8px;
+	border: 1px solid var(--border);
+	background: var(--btn-bg);
+	color: var(--text-primary);
+	cursor: pointer;
+	font-size: 1rem;
+	transition: all var(--transition-fast);
+}
+
+.control-btn:hover:not(:disabled) {
+	background: var(--btn-hover);
+	border-color: var(--border-hover);
+}
+
+.control-btn:active:not(:disabled) {
+	background: var(--btn-active);
+}
+
+.control-btn.primary {
+	width: 48px;
+	height: 48px;
+	background: var(--accent);
+	border-color: var(--accent);
+	color: #ffffff;
+	font-size: 1.1rem;
+}
+
+.control-btn.primary:hover:not(:disabled) {
+	background: var(--accent-hover);
+	border-color: var(--accent-hover);
+}
+
+.control-btn:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+
+.speed-control {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-left: 16px;
+}
+
+.speed-control label {
+	font-size: 0.78rem;
+	color: var(--text-secondary);
+}
+
+.speed-control input[type="range"] {
+	width: 90px;
+	accent-color: var(--accent);
+}
+
+/* ── 완료 오버레이 ── */
+.completion-overlay {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.6);
+	z-index: 100;
+	align-items: center;
+	justify-content: center;
+}
+
+.completion-overlay.visible {
+	display: flex;
+}
+
+.completion-card {
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	padding: 40px 48px;
+	text-align: center;
+	animation: bounceIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.completion-card h2 {
+	font-size: 1.5rem;
+	margin-bottom: 8px;
+}
+
+.completion-card p {
+	color: var(--text-secondary);
+	margin-bottom: 24px;
+}
+
+.btn-restart {
+	padding: 10px 24px;
+	background: var(--accent);
+	border: none;
+	border-radius: 8px;
+	color: #fff;
+	font-size: 0.9rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background var(--transition-fast);
+}
+
+.btn-restart:hover {
+	background: var(--accent-hover);
+}
+
+/* ── 반응형 ── */
+@media (max-width: 1023px) {
+	.main-panels {
+		flex-direction: column;
+		overflow-y: auto;
+	}
+	.panel-pseudocode {
+		width: 100%;
+		min-width: unset;
+		max-height: 280px;
+		overflow-y: auto;
+		border-right: none;
+		border-bottom: 1px solid var(--border);
+		flex-shrink: 0;
+	}
+	.panel-visualizer {
+		flex: 1;
+		min-height: 0;
+	}
+	.visualizer-canvas {
+		flex: 1;
+		min-height: 200px;
+		align-items: flex-end;
+		padding: 8px 24px 8px;
+	}
+	html,
+	body {
+		overflow: hidden;
+	}
+	#app {
+		height: 100vh;
+	}
+}
+
+@media (max-width: 639px) {
+	.app-header {
+		padding: 0 16px;
+	}
+	/* 슈도코드 패널 - 토글 가능, 초기 접힘 */
+	.panel-pseudocode {
+		max-height: none;
+	}
+	.panel-pseudocode-header {
+		padding: 10px 16px;
+	}
+	.btn-toggle-pseudo {
+		display: block;
+	}
+	.panel-pseudocode.collapsed .pseudocode-list,
+	.panel-pseudocode.collapsed .description-box {
+		display: none;
+	}
+	.pseudocode-list {
+		max-height: 150px;
+		overflow-y: auto;
+	}
+	.array-controls {
+		padding: 10px 16px;
+		gap: 10px;
+		flex-wrap: wrap;
+	}
+	.visualizer-canvas {
+		min-height: 220px;
+		align-items: flex-end;
+		padding: 8px 16px 8px;
+	}
+	.progress-container {
+		padding: 8px 16px 4px;
+	}
+	.control-bar {
+		gap: 6px;
+		padding: 8px 12px;
+		height: auto;
+		min-height: 56px;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+	.speed-control {
+		margin-left: 4px;
+	}
+	.speed-control input[type="range"] {
+		width: 60px;
+	}
+	.legend {
+		padding: 8px 16px;
+		gap: 10px;
+	}
+}
